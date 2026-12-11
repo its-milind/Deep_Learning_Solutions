@@ -10,9 +10,7 @@ def solve(y, pred):
     tn = np.sum(( y == 0 ) & ( prediction == 0))
     fn = np.sum(( y == 1 ) & ( prediction == 0))
     
-    if tp == 0.0:
-        return ( 0.0, 0.0 )
-        
-    precision = tp / (tp+fp)
-    recall = tp / (tp+fn)
+    precision = tp/(tp+fp) if tp+fp else 0.0
+    recall = tp/(tp+fn) if tp+fn else 0.0
+    
     return (precision , recall)
